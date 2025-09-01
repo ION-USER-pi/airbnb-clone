@@ -1,4 +1,11 @@
-import { User } from "../generated/prisma/client";
+import { User, Listing } from "../generated/prisma/client";
+
+export type SafeListing = Omit<
+    Listing,
+    "createdAt"
+> & {
+    createdAt: string;
+}
 
 export type SafeUser = Omit<
     User,
