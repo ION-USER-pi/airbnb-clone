@@ -1,33 +1,32 @@
 "use client";
 
-import axios from "axios";
-
+import { useCallback, useState } from "react";
 import { signIn } from "next-auth/react";
-import { AiFillGithub } from "react-icons/ai";
 import { FcGoogle } from "react-icons/fc";
-import { use, useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AiFillGithub } from "react-icons/ai";
 import {
     FieldValues,
-    set,
     SubmitHandler,
     useForm
 } from "react-hook-form";
 
-import useRegisterModal from "@/app/hooks/useRegisterModal";
-import useLoginModal from "@/app/hooks/useLoginModal";
-
 import Modal from "./Modal";
+import Button from "../Button";
 import Heading from "../Heading";
 import Input from "../inputs/Input";
 import toast from "react-hot-toast";
-import Button from "../Button";
-import { useRouter } from "next/navigation";
-import { sign } from "crypto";
+
+import useRegisterModal from "@/app/hooks/useRegisterModal";
+import useLoginModal from "@/app/hooks/useLoginModal";
+
 
 const LoginModal = () => {
     const router = useRouter();
-    const registerModal = useRegisterModal();
+
     const loginModal = useLoginModal();
+    const registerModal = useRegisterModal();
+
     const [isLoading, setIsLoading] = useState(false);
 
     const {
@@ -62,6 +61,11 @@ const LoginModal = () => {
                 }
             })
     }
+
+    const toggle = useCallback(() => {
+        loginModal.onClose();
+        registerModal.onOpen();
+    }, [loginModal, registerModal]);
 
     const bodyContent = (
         <div className="flex flex-col gap-4">
@@ -113,17 +117,17 @@ const LoginModal = () => {
             >
                 <div className="flex flex-row items-center justify-center gap-2">
                     <div>
-                        Already have an account?
+                        First time using Airbnb?
                     </div>
                     <div
-                        onClick={registerModal.onClose}
+                        onClick={toggle}
                         className="
                     text-neutral-800
                     cursor-pointer
                     hover:underline 
                     "
                     >
-                        Log in
+                        Create an account
                     </div>
                 </div>
             </div>
