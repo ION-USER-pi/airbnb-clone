@@ -11,6 +11,7 @@ import RentModal from "./components/modals/RentModal";
 
 import LoginModal from "./components/modals/LoginModal";
 import ToasterProvider from "./providers/ToasterProvider";
+import SearchModal from "./components/modals/SearchModal";
 import RegisterModal from "./components/modals/RegisterModal";
 
 const font = Nunito({
@@ -37,6 +38,7 @@ export default async function RootLayout({
       >
         <ClientOnly>
           <ToasterProvider />
+          <SearchModal />
           <RentModal />
           <LoginModal />
           <RegisterModal />

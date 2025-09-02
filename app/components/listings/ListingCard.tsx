@@ -3,8 +3,7 @@
 import { format } from 'date-fns';
 import { useRouter } from "next/navigation";
 import React, { useCallback, useMemo } from "react";
-import { SafeListing, SafeUser } from "@/app/types";
-import { Reservation } from "@/app/generated/prisma/client";
+import { SafeListing, SafeReservation, SafeUser } from "@/app/types";
 
 import Image from 'next/image';
 import Button from '../Button';
@@ -13,7 +12,7 @@ import useCountries from "@/app/hooks/useCountries";
 
 interface ListingCardProps {
     data: SafeListing;
-    reservation?: Reservation;
+    reservation?: SafeReservation;
     onAction?: (id: string) => void;
     disabled?: boolean;
     actionLabel?: string;
