@@ -1,15 +1,15 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 import getCurrentUser from "@/app/actions/getCurrentUser";
 import prisma from "@/app/libs/prismadb";
 
 interface IParams {
     reservationId?: string;
-};
+}
 
 export async function DELETE(
-    request: Request,
-    { params }: { params: IParams }
+    request: NextRequest,
+    { params }: { params: Promise<IParams> }
 ) {
     const currentUser = await getCurrentUser();
 
@@ -17,7 +17,7 @@ export async function DELETE(
         return NextResponse.error();
     }
 
-    const { reservationId } = params;
+    const { reservationId } = await params;
 
     if (!reservationId || typeof reservationId !== 'string') {
         throw new Error('Invalid ID');
