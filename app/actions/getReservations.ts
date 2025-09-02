@@ -1,5 +1,4 @@
 import prisma from "@/app/libs/prismadb";
-import { endOfDay } from "date-fns";
 
 interface IParams {
     listingId?: string;

@@ -54,7 +54,7 @@ const ListingReservation: React.FC<ListingReservationProps> = ({
                 <Button
                     disabled={disabled}
                     label='Reserve'
-                    onClick={(e) => { if (onSubmit) onSubmit(); }}
+                    onClick={() => { if (onSubmit) onSubmit(); }}
                 />
             </div>
             <div

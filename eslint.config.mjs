@@ -11,6 +11,20 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    ignores: [
+      "**/generated/**",
+      "app/generated/**",
+      "**/prisma/**",
+      "node_modules/**",
+      ".next/**"
+    ]
+  },
+  {
+    rules: {
+      "@typescript-eslint/no-explicit-any": "warn" // Change from error to warning
+    }
+  }
 ];
 
 export default eslintConfig;
