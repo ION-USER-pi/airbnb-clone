@@ -1,20 +1,19 @@
 import Container from "./components/Container";
-
 import ClientOnly from "./components/ClientOnly";
 import EmptyState from "./components/EmptyState";
-
 import getCurrentUser from "./actions/getCurrentUser";
 import ListingCard from "./components/listings/ListingCard";
 import getListings, { IListingsParams } from "./actions/getListings";
 
 interface HomeProps {
-  searchParams: IListingsParams
+  searchParams: Promise<IListingsParams>; // Changed to Promise
 }
 
 const Home = async ({
   searchParams
 }: HomeProps) => {
-  const listings = await getListings(searchParams);
+  const resolvedSearchParams = await searchParams; // Await the promise
+  const listings = await getListings(resolvedSearchParams); // Use resolved params
   const currentUser = await getCurrentUser();
 
   if (listings.length === 0) {
