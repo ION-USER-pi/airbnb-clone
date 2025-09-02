@@ -14,7 +14,14 @@ export type SafeReservation = Omit<
     createdAt: string;
     startDate: string;
     endDate: string;
-    listing: SafeListing; // Change from string to SafeListing
+    listing: SafeListing;
+}
+
+export type SafeReservationWithStringListing = Omit<
+    SafeReservation,
+    'listing'
+> & {
+    listing: string;
 }
 
 export type SafeUser = Omit<

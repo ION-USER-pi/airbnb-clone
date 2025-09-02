@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { categories } from "@/app/components/navbar/Categories";
-import { SafeListing, SafeUser, SafeReservation } from "@/app/types";
+import { SafeListing, SafeUser, SafeReservationWithStringListing } from "@/app/types"; // Changed import
 import { differenceInCalendarDays, eachDayOfInterval } from "date-fns";
 import {
     useCallback,
@@ -28,7 +28,7 @@ const initialDateRange = {
 };
 
 interface ListingClientProps {
-    reservations?: SafeReservation[];
+    reservations?: SafeReservationWithStringListing[]; // Changed type
     listing: SafeListing & {
         user: SafeUser
     };
@@ -40,6 +40,7 @@ const ListingClient: React.FC<ListingClientProps> = ({
     reservations = [],
     currentUser,
 }) => {
+    // Rest of your component code remains exactly the same
     const loginModal = useLoginModal();
     const router = useRouter();
 
@@ -114,7 +115,6 @@ const ListingClient: React.FC<ListingClientProps> = ({
         return categories.find((item) =>
             item.label === listing.category);
     }, [listing.category]);
-
 
     return (
         <Container>
